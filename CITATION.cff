@@ -5,7 +5,7 @@ version: 15.0.0
 date-released: 2026-12-03
 license: MIT
 authors:
-  - name: "YOUR NAME"
+  - name: "Joel Scaria"
 repository-code: "https://github.com/YOUR-USERNAME/lumen-deep"
 abstract: "A three-lane audio-haptic game playable with eyes closed, built as a single-file web app with Web Audio, the Vibration API and WebGL."
 keywords: [accessibility, audio game, haptics, blind players, game design]
