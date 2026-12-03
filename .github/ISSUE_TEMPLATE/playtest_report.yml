@@ -1,0 +1,54 @@
+name: Accessibility or playtest report
+description: Tell us how the game worked for you (blind and low-vision players especially welcome)
+labels:
+- playtest
+- accessibility
+body:
+- type: markdown
+  attributes:
+    value: Thank you. You do not have to share anything you are not comfortable with. Tell us only what
+      helps.
+- type: textarea
+  id: experience
+  attributes:
+    label: How did it go?
+    description: What worked, what confused you, what you enjoyed.
+  validations:
+    required: true
+- type: input
+  id: setup
+  attributes:
+    label: Phone, browser, headphones, screen reader (if any)
+- type: dropdown
+  id: controls
+  attributes:
+    label: Controls used
+    options:
+    - Arrows
+    - Swipe
+    - Both
+    - Keyboard
+- type: dropdown
+  id: vibration
+  attributes:
+    label: Could you feel the vibration warning?
+    options:
+    - All the time
+    - Most of the time
+    - Sometimes
+    - Never
+    - Not applicable
+- type: dropdown
+  id: pearls
+  attributes:
+    label: Could you tell where the pearls were from sound?
+    options:
+    - Very clearly
+    - Clearly
+    - Unsure
+    - Not clearly
+    - Not at all
+- type: textarea
+  id: change
+  attributes:
+    label: What is the first thing you would change?

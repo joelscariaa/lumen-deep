@@ -1,0 +1,5 @@
+* text=auto
+*.html linguist-detectable=true
+*.png binary
+*.gif binary
+index.html -diff

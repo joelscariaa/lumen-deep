@@ -1,0 +1,35 @@
+name: CI
+'on':
+  push:
+    branches:
+    - main
+  pull_request: {}
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 20
+    - name: Static checks (levels, fairness, file hygiene)
+      run: npm test
+    - name: Simulated blind-player study
+      run: npm run sim
+  # Not yet verified on GitHub-hosted runners; non-blocking until it has run green once.
+  browser:
+    continue-on-error: true
+    runs-on: ubuntu-latest
+    needs: static
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+    - run: pip install playwright && playwright install --with-deps chromium
+    - name: 'Headless gameplay regression (slow: software rendering)'
+      run: timeout 40m python3 tests/run_gameplay_tests.py | tee gameplay.txt
+    - uses: actions/upload-artifact@v4
+      with:
+        name: gameplay-results
+        path: gameplay.txt

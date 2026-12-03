@@ -1,0 +1,15 @@
+{
+  "name": "lumen-deep",
+  "version": "15.0.0",
+  "description": "An audio-haptic game you can play with your eyes closed.",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node tests/check_static.js",
+    "sim": "node tests/blind_sim.js",
+    "test:browser": "python3 tests/run_gameplay_tests.py"
+  },
+  "engines": { "node": ">=18" },
+  "repository": { "type": "git", "url": "git+https://github.com/YOUR-USERNAME/lumen-deep.git" },
+  "keywords": ["accessibility", "audio-game", "blind", "haptics", "webgl", "web-audio", "game-design"]
+}

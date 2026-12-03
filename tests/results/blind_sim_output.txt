@@ -1,0 +1,31 @@
+config             | v5 pass  orbs%  hits  veto-conflicts | v6 pass  orbs%  hits  veto-conflicts
+L1 average         | 11/11    96%   0.0    1.0       | 11/11    96%   0.0    0.0
+L1 expert          | 11/11    96%   0.2    0.9       | 11/11    95%   0.0    0.0
+L1 novice          | 12/12    90%   0.3    1.1       | 12/12    92%   0.2    0.0
+L2 average         |  6/11    74%   0.8    5.3       | 11/11    95%   0.1    0.9
+L2 expert          | 11/11    98%   0.2    3.0       | 11/11    99%   0.0    1.0
+L2 novice          |  8/11    73%   1.3    3.6       | 11/11    92%   0.7    0.9
+L3 average         |  5/11    74%   2.5    5.7       | 11/11    95%   0.6    1.0
+L3 expert          | 11/11    99%   0.2    4.7       | 11/11    99%   0.1    0.9
+L3 novice          |  6/11    75%   3.6    3.5       | 11/11    92%   1.4    2.8
+
+MISSED ORBS  v5 {
+  'misjudged direction / distance': 91,
+  'left the orb lane because of vibration': 108
+} 
+             v6 {
+  'misjudged direction / distance': 62,
+  'left the orb lane because of vibration': 6
+}
+HITS         v5 {
+  'dodged the wrong way / too slow (orb was the escape)': 81,
+  'no orb at this beat: no hint which way is safe': 18
+} 
+             v6 {
+  'no orb at this beat: no hint which way is safe': 10,
+  'dodged the wrong way / too slow (orb was the escape)': 24
+}
+
+PASSED  v5 81 /100   v6 100 /100
+lane-lost events  v5 71  v6 11
+missed orbs total v5 199  v6 68  | hits total v5 99  v6 34

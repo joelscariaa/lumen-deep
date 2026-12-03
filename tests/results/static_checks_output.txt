@@ -1,0 +1,20 @@
+PASS  level 1 (Basic hearing): fairness validator reports 0 issues
+PASS  level 1: exactly 12 pearls generated (got 12)
+PASS  level 1: pass requirement 8 is attainable
+PASS  level 1: every event is in lane 0, 1 or 2
+PASS  level 2 (Good hearing): fairness validator reports 0 issues
+PASS  level 2: exactly 12 pearls generated (got 12)
+PASS  level 2: pass requirement 9 is attainable
+PASS  level 2: every event is in lane 0, 1 or 2
+PASS  level 3 (Excellent hearing): fairness validator reports 0 issues
+PASS  level 3: exactly 18 pearls generated (got 18)
+PASS  level 3: pass requirement 14 is attainable
+PASS  level 3: every event is in lane 0, 1 or 2
+PASS  difficulty rises: arrival time shortens each level
+PASS  vibration window constant is 1.2 s
+PASS  no external scripts (single self-contained file)
+PASS  no unexpected external URLs
+PASS  file size 536 KB is under 1 MB
+PASS  test hook window.TB present
+
+All static checks passed

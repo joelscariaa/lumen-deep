@@ -1,0 +1,11 @@
+validate [[], [], []]
+L1 {"orbs":12,"hits":0,"streak":12,"best":12,"score":2150} pulses 7 earlier-than-1.2s or none-in-lane 0 max time-to-impact at first pulse 1.12 errors []
+L2 {"orbs":12,"hits":0,"streak":12,"best":12,"score":2150} pulses 18 earlier-than-1.2s or none-in-lane 0 max time-to-impact at first pulse 1.18 errors []
+L3 {"orbs":18,"hits":0,"streak":18,"best":18,"score":3350} pulses 32 earlier-than-1.2s or none-in-lane 0 max time-to-impact at first pulse 1.19 errors []
+drills ['Drill 1. Moving between lanes. Feel the whoosh, the lane note and the soft wall bump.', 'Drill 2. Following the pearl song. Ten slow pearls, one at a time. You are told how you did.', 'Drill 3. Feeling the jellyfish. Slow pink jellyfish that drift straight at you.', 'Drill 4. Pearls and jellyfish together. A short, gentle run with both. No score.', 'Extra. Endless dive. No end. You keep speeding up, past 40 km/h. Five hits and the dive is over.']
+lanes drill lane 2 state playing
+after quit visible practice? True
+orbs drill done; back on practice menu True | log: Pearl practice complete. You caught 10 of 10.
+danger drill: Danger practice complete. You were hit 0 of 6 times.
+together: Practice run complete. You caught 10 of 10 pearls and were hit 0 times.
+dive: Endless dive over. You caught 25 pearls and scored 3450. New best! | DIVE {"best":3450,"pearls":25} | card Extra. Endless dive. No end. You keep speeding up, past 40 km/h. Five hits and the dive is over. Best score 3450. | validate dive 0 | errors []

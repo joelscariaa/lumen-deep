@@ -1,0 +1,21 @@
+name: Feature request
+description: Suggest an improvement
+labels:
+- enhancement
+body:
+- type: textarea
+  id: problem
+  attributes:
+    label: What problem does a player have today?
+    description: Please describe the problem before the solution.
+  validations:
+    required: true
+- type: textarea
+  id: idea
+  attributes:
+    label: Your idea
+- type: textarea
+  id: access
+  attributes:
+    label: Accessibility impact
+    description: Who benefits, and could anyone lose information or be disadvantaged?
