@@ -33,4 +33,4 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Internal build n
 ## Tide & Bell prototype (2026-12-02 to 2026-12-03)
 - v1 to v7: three-lane orb/ball audio-haptic prototype; blind-player simulation; vibration rule changed to the 1.2 s window with pearl-first suppression.
 
-[15.0.0]: https://github.com/YOUR-USERNAME/lumen-deep/releases/tag/v15.0.0
+[15.0.0]: https://github.com/joelscariaa/lumen-deep/releases/tag/v15.0.0

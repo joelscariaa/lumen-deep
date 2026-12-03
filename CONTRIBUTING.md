@@ -17,7 +17,7 @@ Thank you for helping. The most valuable contributions are **playtest reports fr
 
 ## Development
 ```bash
-git clone https://github.com/YOUR-USERNAME/lumen-deep.git
+git clone https://github.com/joelscariaa/lumen-deep.git
 cd lumen-deep
 open index.html            # or double-click it; no build step
 npm test                   # static checks (Node 18+)

@@ -30,7 +30,7 @@ From the repository folder:
 git init -b main
 git add .
 git commit -m "Initial public release: Lumen Deep v15"
-git remote add origin https://github.com/YOUR-USERNAME/lumen-deep.git   # skip if you used gh above
+git remote add origin https://github.com/joelscariaa/lumen-deep.git   # skip if you used gh above
 git push -u origin main
 ```
 
@@ -38,7 +38,7 @@ git push -u origin main
 1. Repository **Settings** then **Pages**.
 2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
 3. The included workflow `.github/workflows/pages.yml` publishes `index.html` on each push to `main`.
-4. After the first run, the game is live at `https://YOUR-USERNAME.github.io/lumen-deep/`. Put that link in `README.md`.
+4. After the first run, the game is live at `https://joelscariaa.github.io/lumen-deep/`. Put that link in `README.md`.
 
 ## 4. Repository settings worth switching on
 - **About** panel: description, website (the Pages URL), topics: `accessibility`, `audio-game`, `blind-gamers`, `haptics`, `webgl`, `web-audio`, `game-design`, `erasmus-mundus`.

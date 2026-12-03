@@ -10,6 +10,6 @@
     "test:browser": "python3 tests/run_gameplay_tests.py"
   },
   "engines": { "node": ">=18" },
-  "repository": { "type": "git", "url": "git+https://github.com/YOUR-USERNAME/lumen-deep.git" },
+  "repository": { "type": "git", "url": "git+https://github.com/joelscariaa/lumen-deep.git" },
   "keywords": ["accessibility", "audio-game", "blind", "haptics", "webgl", "web-audio", "game-design"]
 }
