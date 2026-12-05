@@ -2,6 +2,10 @@
 
 Format follows [Keep a Changelog](https://keepachangelog.com/). Internal build numbers (v2 to v15) were dated backups, so entries are grouped by milestone. Git history starts at the first public release.
 
+## [Unreleased]
+### Changed
+- Replaced the placeholder GitHub Pages URL in the README with the live game link.
+
 ## [15.0.0] - 2026-12-03
 ### Added
 - Endless dive that ramps smoothly from about 9 km/h to about 40 km/h by roughly three minutes, and further after; speed readout, "SPEED UP" flashes at 20/30/40/50, speed-streak sprites, FOV and rumble, stronger edge blur with speed.

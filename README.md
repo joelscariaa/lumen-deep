@@ -15,7 +15,7 @@ Part of the *REPLAY* project (Erasmus Mundus Master in Game Design).
 
 ## Play it
 
-- **Live:** `https://<your-github-username>.github.io/lumen-deep/` (after you enable GitHub Pages, see [docs/PUBLISHING.md](docs/PUBLISHING.md))
+- **Live:** [https://joelscariaa.github.io/lumen-deep/](https://joelscariaa.github.io/lumen-deep/)
 - **Locally:** open `index.html` in Chrome. There is no build step and no dependencies.
 
 **Best experience:** an **Android phone with Chrome**, headphones on, in the game's own browser tab. Vibration only works there.
