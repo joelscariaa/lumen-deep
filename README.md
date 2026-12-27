@@ -1,5 +1,7 @@
 # Lumen Deep
 
+### ▶ [Play Lumen Deep now](https://joelscariaa.github.io/lumen-deep/)
+
 **An audio-haptic game you can play with your eyes closed.**
 You are an anglerfish in a dark trench. Sing-along pearls are rewards you follow by ear, and silent jellyfish are danger you feel through your phone's vibration. Sight is optional.
 
