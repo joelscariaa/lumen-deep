@@ -6,7 +6,7 @@ Ordered by value, not by effort. Items marked ★ block a public 1.0.
 1. ★ **Playtests with blind and low-vision players** ([protocol](PLAYTEST_PROTOCOL.md)).
 2. ★ **Real-device performance and vibration checks** ([checklist](TESTING.md)).
 3. **Lite graphics mode** (no composite pass, fewer textures) for low-end phones.
-4. **Safe-direction hint** on single-jellyfish beats (closes failure A2).
+4. **Safe-direction hint** on single-jellyfish beats.
 5. **Pause and repeat** controls during play.
 6. **Reduced-motion setting** for the Endless dive blur and flashes.
 7. **Self-host the fonts** so the interface is identical offline.

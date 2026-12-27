@@ -4,7 +4,4 @@ __pycache__/
 .DS_Store
 .vscode/
 .idea/
-tests/results/tmp/
 *.log
-# Local scratch screenshots from development
-/scratch/

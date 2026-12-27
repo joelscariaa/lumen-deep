@@ -14,6 +14,5 @@
 
 ## Docs
 - [ ] `CHANGELOG.md` updated
-- [ ] `docs/FAILURES_AND_FIXES.md` updated (bug fixes)
 
 ## Screenshots (visual changes)

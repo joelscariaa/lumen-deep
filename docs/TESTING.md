@@ -1,6 +1,6 @@
 # Testing Strategy
 
-Testing is layered, from instant static checks to (planned) tests with blind players. Each layer answers a different question and has a different blind spot, which is stated honestly.
+Testing is layered, from instant static checks to (planned) tests with blind players. Each layer answers a different question and has a different blind spot.
 
 | # | Layer | Question it answers | Tool | Blind spot |
 |---|---|---|---|---|
@@ -9,9 +9,8 @@ Testing is layered, from instant static checks to (planned) tests with blind pla
 | 3 | Headless gameplay bots | Does the real game run end to end, are vibration pulses inside the 1.2 s window, do drills and the dive work? | `tests/run_gameplay_tests.py` (Playwright + Chrome) | Bots are perfect and software rendering is slow |
 | 4 | Blind-player simulation | How might players with human limits fare? | `npm run sim` (`tests/blind_sim.js`) | The perception parameters are assumptions |
 | 5 | Visual inspection | Do screens render and lay out correctly? | Screenshots at phone size | One browser, no real GPU |
-| 6 | Design reviews | Does it look and feel right to the project owner? | Feedback rounds | One viewpoint |
-| 7 | **Real-device checks** | Does it perform and vibrate on real phones? | Checklist below | **Not yet done** |
-| 8 | **Playtests with blind and low-vision players** | Can people actually play it, and enjoy it? | [PLAYTEST_PROTOCOL.md](PLAYTEST_PROTOCOL.md) | **Not yet done** |
+| 6 | **Real-device checks** | Does it perform and vibrate on real phones? | Checklist below | **Not yet done** |
+| 7 | **Playtests with blind and low-vision players** | Can people actually play it, and enjoy it? | [PLAYTEST_PROTOCOL.md](PLAYTEST_PROTOCOL.md) | **Not yet done** |
 
 ## 1. Static checks
 Run `npm test` (Node only). It loads the real generator and validator from `index.html`, so tests cannot drift from the game. It checks fairness, pearl counts, attainable pass marks, rising difficulty, the 1.2 s vibration constant, no external scripts or surprise URLs, and file size.
@@ -22,17 +21,17 @@ Run `npm test` (Node only). It loads the real generator and validator from `inde
 - **Drills:** lanes (movement and quit), pearls (follower bot), jellyfish (dodger bot), together, and the Endless dive (perfect for 45 s, then hands off until five hits end it).
 - **Page errors** and console errors are collected and must be empty.
 
-**Run conditions matter.** In software rendering the game runs at only 3 to 9 frames per second, so a timing bot can fail for reasons unrelated to the game (see [Failures and fixes](FAILURES_AND_FIXES.md), F1). Use the default small viewport and slowed clock, an idle machine, and read the frame-rate note in the file header.
+**Run conditions matter.** In software rendering the game runs at only 3 to 9 frames per second, so a timing bot can fail for reasons unrelated to the game. Use the default small viewport and slowed clock, an idle machine, and read the frame-rate note in the file header.
 
 Environment variables: `CHROME_PATH`, `VW`, `VH`, `TS`.
 
 ## 3. Blind-player simulation
-`npm run sim` runs 100 simulated runs (three levels, three profiles: first-time blind player, experienced blind gamer, expert audio-game player) comparing two designs. The simulated player gets **only** what a blind player gets: the pearl ping (pan and loudness), vibration on/off and strength, whoosh, edge bump, catch tone, miss tone and hit thump. It never sees lanes or objects. Human limits are modelled: reaction time with variance, motor time per tap, pan-judgement error, and losing count of the lane.
+`npm run sim` runs 100 simulated runs (three levels, three profiles: first-time blind player, experienced blind gamer, expert audio-game player) comparing two vibration rules: a baseline that vibrates from the moment a jellyfish appears, and the current 1.2 s rule. The simulated player gets **only** what a blind player gets: the pearl ping (pan and loudness), vibration on/off and strength, whoosh, edge bump, catch tone, miss tone and hit thump. It never sees lanes or objects. Human limits are modelled: reaction time with variance, motor time per tap, pan-judgement error, and losing count of the lane.
 
 Assumptions to remember: reaction times, error rates and the effect of the newer audio cues are **estimates, not measurements**. Use it to compare designs, not to predict real pass rates.
 
 ## 4. Visual inspection
-Screenshots at 390 by 844 (phone) after each stage: launch, index, settings, practice, play (arrows, swipe, night), result and the Endless dive. Used to find layout defects (title overflow, spilling buttons, chamfer fills). Fonts were the fallback in all of them.
+Screenshots at 390 by 844 (phone): launch, index, settings, practice, play (arrows, swipe, night), result and the Endless dive. Used to find layout defects (title overflow, spilling buttons, chamfer fills).
 
 ## 5. Real-device checklist (to do)
 - [ ] Android Chrome: vibration test passes; pulses felt at medium and strong
@@ -51,5 +50,5 @@ See [PLAYTEST_PROTOCOL.md](PLAYTEST_PROTOCOL.md). Success measures are defined t
 ## Exit criteria for a public release (v1.0)
 - Static and gameplay tests green on a clean machine
 - Real-device checklist complete
-- At least five blind or low-vision participants have played, with findings in [DESIGN_REVIEWS.md](DESIGN_REVIEWS.md)
+- At least five blind or low-vision participants have played
 - No open defect that blocks catching a pearl or avoiding a jellyfish

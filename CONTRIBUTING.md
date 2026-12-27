@@ -29,7 +29,7 @@ Query flags for testing: `?fast` skips the briefing; `?ts=0.6` scales the game c
 
 ## Pull requests
 - One change per pull request, with a clear description and the *why*.
-- Update `CHANGELOG.md`; add a line to `docs/FAILURES_AND_FIXES.md` for any bug you fix.
+- Update `CHANGELOG.md`.
 - State what you tested and on which device. Untested changes to audio or vibration will not be merged.
 - Screenshots for visual changes.
 

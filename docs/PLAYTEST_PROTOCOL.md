@@ -80,4 +80,4 @@ Open questions: What was the clearest moment? What was the most confusing? What 
 > I have had this read to me or have read it, I understand, and I agree to take part. Signature or spoken agreement: ______  Date: ______
 
 ## 10. After the session
-Collate findings in [DESIGN_REVIEWS.md](DESIGN_REVIEWS.md) under *Playtest findings*; open an issue for each defect using the *Accessibility or playtest report* template; thank participants and share results with them.
+Open an issue for each defect using the *Accessibility or playtest report* template; thank participants and share results with them.

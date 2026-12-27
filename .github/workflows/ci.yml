@@ -16,7 +16,6 @@ jobs:
       run: npm test
     - name: Simulated blind-player study
       run: npm run sim
-  # Not yet verified on GitHub-hosted runners; non-blocking until it has run green once.
   browser:
     continue-on-error: true
     runs-on: ubuntu-latest

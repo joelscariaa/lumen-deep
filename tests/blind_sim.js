@@ -1,4 +1,4 @@
-// Blind-player simulation of Tide & Bell v5.
+// Blind-player simulation of Lumen Deep: baseline vibration rule vs the current 1.2 s rule.
 // The agent gets ONLY what a blind player gets: the orb ping (stereo pan + loudness), vibration on/off + strength,
 // the whoosh, edge bump, absorb ting, miss tone and hit thump. It never sees lanes or objects.
 // Human limits: reaction time, motor time per tap, imperfect pan judgement, lane-tracking drift.
@@ -13,7 +13,7 @@ const PROFILES = {
   expert:  { rt:.27, rtSd:.05, motor:.13, panErr:.10, dodgeAt:.45, laneLost:.01, name:'expert audio-game player' }
 };
 
-function play(L, prof, seed, V6){
+function play(L, prof, seed, CURRENT){
   const r = rng(seed), dt = .01;
   const objs = L.ev.map(e => ({ type:e.type, lane:e.lanes[0], t:e.t, arrive:e.t + L.travel, done:false, nextPing:0, firstHeard:null, pings:0 }));
   let lane = 1, believed = 1, now = 0, queue = [], busyUntil = 0, vibOn = false, vibStart = null, lastPing = null;
@@ -34,7 +34,7 @@ function play(L, prof, seed, V6){
       const { dir } = queue.shift(); const n = lane + dir;
       if (n < 0 || n > 2){ out.edgeBumps++; believed = lane; lastCueAt = now; continue; }   // bump tells you you're at the edge
       lane = n; believed += dir; lastCueAt = now;
-      if (r() < prof.laneLost*(V6?.3:1)){ believed += (r()<.5?-1:1); out.laneLostEvents++; }       // lost count of lanes (double tap / missed whoosh)
+      if (r() < prof.laneLost*(CURRENT?.3:1)){ believed += (r()<.5?-1:1); out.laneLostEvents++; }       // lost count of lanes (double tap / missed whoosh)
       const g = objs.filter(o => o.type==='glow' && !o.done && spawned(o)).sort((a,b)=>a.arrive-b.arrive)[0];
       if (g) g.nextPing = now + .34;
     }
@@ -47,7 +47,7 @@ function play(L, prof, seed, V6){
       let off = g.lane - lane;                                  // true relative offset
       // perception: centre is easy; one lane (pan .7) vs two lanes (pan 1) is easy to confuse
       let p = off;
-      if (off !== 0 && r() < prof.panErr*(V6?.35:1)) p = Math.abs(off) === 1 ? 2*Math.sign(off) : Math.sign(off);
+      if (off !== 0 && r() < prof.panErr*(CURRENT?.35:1)) p = Math.abs(off) === 1 ? 2*Math.sign(off) : Math.sign(off);
       if (off === 0 && r() < prof.panErr*.15) p = r()<.5?-1:1;
       lastPing = { at:now, off:p, orb:g };
       if (!(vibOn) && p !== 0 && now >= busyUntil - .05) plan(p, 'ping');
@@ -56,7 +56,7 @@ function play(L, prof, seed, V6){
     // ---- vibration: rock in MY lane, c>0
     let rockC = -1;
     for (const o of objs) if (o.type==='rock' && !o.done && spawned(o) && o.lane === lane){
-      if (!V6){ const c = 1-(o.arrive-now)/L.travel; if (c > 0) rockC = Math.max(rockC, c); }
+      if (!CURRENT){ const c = 1-(o.arrive-now)/L.travel; if (c > 0) rockC = Math.max(rockC, c); }
       else { const tl = o.arrive-now; if (tl <= 1.2 && !objs.some(x => x.type==='glow' && !x.done && spawned(x) && x.lane===lane && x.arrive < o.arrive)) rockC = Math.max(rockC, Math.max(0, 1-tl/1.2)); }
     }
     if (rockC >= 0){
@@ -100,9 +100,9 @@ function play(L, prof, seed, V6){
 }
 
 
-function batch(V6){
+function batch(CURRENT){
   const runs = [], names = Object.keys(PROFILES);
-  for (let i=0;i<100;i++){ const li=i%3, pn=names[Math.floor(i/3)%3], L=LEVELS[li]; runs.push({ i, level:li+1, profile:pn, ...play(L, PROFILES[pn], 1000+i, V6), total:L.glowsTotal, req:L.req }); }
+  for (let i=0;i<100;i++){ const li=i%3, pn=names[Math.floor(i/3)%3], L=LEVELS[li]; runs.push({ i, level:li+1, profile:pn, ...play(L, PROFILES[pn], 1000+i, CURRENT), total:L.glowsTotal, req:L.req }); }
   return runs;
 }
 const A = batch(false), B = batch(true);
@@ -112,11 +112,11 @@ function summ(runs){
   return agg;
 }
 const sa = summ(A), sb = summ(B);
-console.log('config'.padEnd(18),'| v5 pass  orbs%  hits  veto-conflicts | v6 pass  orbs%  hits  veto-conflicts');
+console.log('config'.padEnd(18),'| baseline pass  orbs%  hits  veto-conflicts | current pass  orbs%  hits  veto-conflicts');
 Object.keys(sa).sort().forEach(k => { const a=sa[k], b=sb[k]; const f=x=>`${String(x.pass).padStart(2)}/${x.n}   ${(100*x.orbs/x.total).toFixed(0).padStart(3)}%  ${(x.hits/x.n).toFixed(1).padStart(4)}  ${(x.conf/x.n).toFixed(1).padStart(5)}`; console.log(k.padEnd(18),'|',f(a),'      |',f(b)); });
 const cnt = (runs,key) => { const c={}; runs.forEach(R => R[key].forEach(m => { const k=m.cause; c[k]=(c[k]||0)+1; })); return c; };
-console.log('\nMISSED ORBS  v5', cnt(A,'missed'), '\n             v6', cnt(B,'missed'));
-console.log('HITS         v5', cnt(A,'hitLog'), '\n             v6', cnt(B,'hitLog'));
-console.log('\nPASSED  v5', A.filter(r=>r.pass).length,'/100   v6', B.filter(r=>r.pass).length,'/100');
-console.log('lane-lost events  v5', A.reduce((x,r)=>x+r.laneLostEvents,0), ' v6', B.reduce((x,r)=>x+r.laneLostEvents,0));
-console.log('missed orbs total v5', A.reduce((x,r)=>x+r.missed.length,0), ' v6', B.reduce((x,r)=>x+r.missed.length,0), ' | hits total v5', A.reduce((x,r)=>x+r.hits,0), ' v6', B.reduce((x,r)=>x+r.hits,0));
+console.log('\nMISSED ORBS  baseline', cnt(A,'missed'), '\n             current', cnt(B,'missed'));
+console.log('HITS         baseline', cnt(A,'hitLog'), '\n             current', cnt(B,'hitLog'));
+console.log('\nPASSED  baseline', A.filter(r=>r.pass).length,'/100   current', B.filter(r=>r.pass).length,'/100');
+console.log('lane-lost events  baseline', A.reduce((x,r)=>x+r.laneLostEvents,0), ' current', B.reduce((x,r)=>x+r.laneLostEvents,0));
+console.log('missed orbs total baseline', A.reduce((x,r)=>x+r.missed.length,0), ' current', B.reduce((x,r)=>x+r.missed.length,0), ' | hits total baseline', A.reduce((x,r)=>x+r.hits,0), ' current', B.reduce((x,r)=>x+r.hits,0));
