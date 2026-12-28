@@ -1,6 +1,6 @@
 {
   "name": "lumen-deep",
-  "version": "15.0.0",
+  "version": "17.0.0",
   "description": "An audio-haptic game you can play with your eyes closed.",
   "private": true,
   "license": "MIT",

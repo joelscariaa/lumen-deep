@@ -30,23 +30,25 @@ You are an anglerfish in a dark trench. Sing-along pearls are rewards you follow
 | Whoosh + lane note | You changed lane. |
 | Soft thump | You bumped the edge of the trench. |
 | Bright "ting" | Pearl caught. |
+| Rising chime, then a deep boom | Lure charged, then **Lure Burst**: nearby jellyfish are gone. |
 
-Three lanes. Three hearing-rank levels (Basic, Good, Excellent) with a pass requirement each, a **Practice range** with four drills, an **Endless dive** that speeds up past 40 km/h, vibration off/medium/strong, and an **Enter night** blindfold mode (the world goes almost dark and the lure is the main light).
+Three lanes. Three hearing-rank dives (Basic, Good, Excellent) with a pass requirement each, a **Practice** list with four drills, an **Endless dive** that speeds up past 40 km/h, vibration off/medium/strong, and an **Night dive** blindfold mode (the world goes almost dark and the lure is the main light).
 
 Full details: [docs/USER_GUIDE.md](docs/USER_GUIDE.md) and [docs/GAME_DESIGN.md](docs/GAME_DESIGN.md).
 
 ### Controls (choose in Settings)
 - **Arrows** (default): two large buttons, left and right.
-- **Swipe**: flick left or right with a thumb, one lane per flick, like a runner game. Nothing is drawn on screen in this mode.
+- **Swipe**: flick left or right with a thumb, one lane per flick, like a runner game. Flick up for Lure Burst.
+- **Lure Burst**: catch four pearls to charge it, then press the round centre button (or swipe up, Space, Up, W).
 
 ## What is in this repository
 
 ```
-index.html            The entire game (single file, vanilla HTML/CSS/JS + raw WebGL)
+index.html            The entire game (single file, vanilla HTML/CSS/JS + raw WebGL2)
 docs/                 Player guide, game design, architecture, accessibility, testing
 tests/                Static checks, headless gameplay test, blind-player simulation
-tools/                Procedural texture generators (Python)
-assets/textures/      The generated textures embedded in index.html
+tools/                Anglerfish model builder, earlier texture generators (Python)
+assets/textures/      Textures from earlier versions (no longer embedded)
 .github/              CI, GitHub Pages deploy, issue and PR templates
 ```
 
@@ -76,8 +78,8 @@ python3 tests/run_gameplay_tests.py   # full headless gameplay regression
 - Vibration needs Android + Chrome (Web Vibration API). iPhone/Safari has none.
 - Not verified with TalkBack/VoiceOver *and* swipe mode at once; screen-reader gestures can intercept swipes.
 - Headphones are strongly recommended; the 90/10 ear split needs stereo.
-- Fonts (VT323, Share Tech Mono) load from Google Fonts; offline play falls back to a system monospace font.
-- Heavy WebGL (textures + post-processing) is untested on low-end phones.
+- Fonts (Anton, Atkinson Hyperlegible) load from Google Fonts; offline play falls back to a system font.
+- Graphics need WebGL2 and are not yet tested on real phones. Without WebGL2 the game still plays by sound and touch. **Graphics: Low** in Settings is the lightest.
 
 ## Contributing
 

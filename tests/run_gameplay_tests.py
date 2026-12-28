@@ -43,11 +43,11 @@ async def main():
         pg,errs=await newpage(b,GAME+'?fast&ts='+TS)
         await pg.click('#m-practice'); print('drills',await pg.evaluate("[...document.querySelectorAll('#drills .card')].map(b=>b.getAttribute('aria-label'))"))
                 # lanes drill
-        await pg.click('#drills .card >> nth=0'); await pg.wait_for_timeout(300)
+        await pg.click('#drills .card >> nth=0'); await pg.wait_for_function("TB.state==='playing'")
         for _ in range(3): await pg.click('#b-left')
         await pg.click('#b-right'); await pg.click('#b-right'); await pg.click('#b-right'); await pg.click('#b-right')
         print('lanes drill lane',await pg.evaluate("TB.lane"),'state',await pg.evaluate("TB.state"))
-        await pg.click('#b-quit'); print('after quit visible practice?',await pg.evaluate("!document.getElementById('practice').hidden"))
+        await pg.click('#b-pause'); await pg.click('#b-quit'); await pg.wait_for_function("document.body.dataset.screen==='practice'"); print('after quit visible practice?',await pg.evaluate("!document.getElementById('practice').hidden"))
         # orbs drill with a follower bot
         await pg.click('#drills .card >> nth=1')
         await pg.evaluate("""()=>{const tick=()=>{ if(!TB.practice) return; if(TB.state==='playing'){

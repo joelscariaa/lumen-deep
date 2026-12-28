@@ -1,6 +1,15 @@
 # Tools
 
-Texture generators. They are not needed to play or test the game.
+They are not needed to play or test the game.
+
+## Anglerfish
+```
+blender -b --factory-startup --python tools/build_angler.py -- angler.bin preview.png
+python tools/pack_model.py angler.bin index.html
+```
+`build_angler.py` sculpts the model; `pack_model.py` (needs `numpy`) puts it into the game.
+
+## Textures of earlier versions
 
 | Script | Purpose |
 |---|---|
@@ -8,4 +17,4 @@ Texture generators. They are not needed to play or test the game.
 | `mktex2.py` | Rock variant and fish textures |
 | `mkscale.py` | Fish-scale texture |
 
-Run from this folder: `python3 mktex.py`. Requires `numpy` and `pillow`. Outputs are written to the current directory; the game embeds them as base64 JPEGs (the generated images are in `../assets/textures/`). Each script writes `.b64` files (the base64 the game embeds) to the current directory.
+Run from this folder: `python3 mktex.py`. Requires `numpy` and `pillow`. Outputs are written to the current directory. The current game does not use them; the images are in `../assets/textures/`.

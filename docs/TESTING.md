@@ -13,7 +13,7 @@ Testing is layered, from instant static checks to (planned) tests with blind pla
 | 7 | **Playtests with blind and low-vision players** | Can people actually play it, and enjoy it? | [PLAYTEST_PROTOCOL.md](PLAYTEST_PROTOCOL.md) | **Not yet done** |
 
 ## 1. Static checks
-Run `npm test` (Node only). It loads the real generator and validator from `index.html`, so tests cannot drift from the game. It checks fairness, pearl counts, attainable pass marks, rising difficulty, the 1.2 s vibration constant, no external scripts or surprise URLs, and file size.
+Run `npm test` (Node only). It loads the real generator and validator from `index.html`, so tests cannot drift from the game. It checks fairness, pearl counts, attainable pass marks, rising difficulty, the 1.2 s vibration constant, no external scripts or surprise URLs, file size, and the rules of the bonus actions (a close call only counts inside the vibration window).
 
 ## 2. Gameplay bots
 `python3 tests/run_gameplay_tests.py` drives the real game through `window.TB`:
@@ -31,7 +31,7 @@ Environment variables: `CHROME_PATH`, `VW`, `VH`, `TS`.
 Assumptions to remember: reaction times, error rates and the effect of the newer audio cues are **estimates, not measurements**. Use it to compare designs, not to predict real pass rates.
 
 ## 4. Visual inspection
-Screenshots at 390 by 844 (phone): launch, index, settings, practice, play (arrows, swipe, night), result and the Endless dive. Used to find layout defects (title overflow, spilling buttons, chamfer fills).
+Screenshots at 390 by 844 (phone): launch, index, settings, practice, play, pause, result and the Endless dive, also at 360 by 640 and 844 by 390. Used to find layout defects (title overflow, spilling buttons, chamfer fills).
 
 ## 5. Real-device checklist (to do)
 - [ ] Android Chrome: vibration test passes; pulses felt at medium and strong
@@ -42,7 +42,8 @@ Screenshots at 390 by 844 (phone): launch, index, settings, practice, play (arro
 - [ ] TalkBack on, Arrows mode; TalkBack on, Swipe mode
 - [ ] iPhone Safari: runs, no vibration
 - [ ] Real fonts load; offline fallback readable
-- [ ] Page backgrounded and returned: pause works, no stuck vibration
+- [ ] Page backgrounded and returned: the pause screen waits, no stuck vibration
+- [ ] The bite sounds and feels different from a jellyfish warning
 
 ## 6. Playtests
 See [PLAYTEST_PROTOCOL.md](PLAYTEST_PROTOCOL.md). Success measures are defined there before testing, to avoid after-the-fact interpretation.

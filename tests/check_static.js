@@ -17,5 +17,13 @@ const urls = [...source.matchAll(/https?:\/\/[^\s"'<>)]+/g)].map(m => m[0]).filt
 ok(urls.length === 0, 'no unexpected external URLs' + (urls.length ? ': ' + urls.join(', ') : ''));
 ok(Buffer.byteLength(source) < 1024 * 1024, `file size ${(Buffer.byteLength(source) / 1024).toFixed(0)} KB is under 1 MB`);
 ok(/window\.TB\s*=/.test(source), 'test hook window.TB present');
+// actions: bonus moves must never need or reveal anything the player cannot hear or feel
+const cut = (a, b) => source.slice(source.indexOf(a), source.indexOf(b, source.indexOf(a)));
+const A = new Function(cut('const CLOSE_T', 'const canBurst') + 'return { CLOSE_T, BURST_T, isNear, inBurst };')();
+ok(A.CLOSE_T < 1.2, 'close call window sits inside the vibration window');
+ok(A.isNear(1, 1, 2, .5) && !A.isNear(1, 1, 2, A.CLOSE_T + .1) && !A.isNear(0, 1, 2, .5) && !A.isNear(1, 1, 2, 0), 'close call: only for leaving the jellyfish lane, late, before it arrives');
+ok(A.inBurst(1) && !A.inBurst(A.BURST_T + .1) && !A.inBurst(-1), 'lure burst: only jellyfish about to arrive');
+ok(/pan < -\.01 \? \.9 : pan > \.01 \? \.1 : \.7/.test(source) && /pan < -\.01 \? \.1 : pan > \.01 \? \.9 : \.7/.test(source), 'pearl ear split is 90 / 10, equal in the centre');
+ok(!/echo/.test(cut('function ping(', '\n}')), 'the pearl note never goes through the echo');
 console.log(fails ? `\n${fails} check(s) failed` : '\nAll static checks passed');
 process.exit(fails ? 1 : 0);

@@ -32,7 +32,12 @@ Listen for a pearl, steer until its note is centred, catch it ("ting"), repeat. 
 - **Vibration only in the last 1.2 s** before reaching the player, and **only if it is in the player's lane**.
 - Never vibrates while a pearl in the player's lane is still about to be caught.
 - Intensity rises as impact nears. Settings: off, medium, strong.
-- A hit costs 50 points, breaks the streak and plays a thump.
+- A hit costs 50 points, breaks the streak, empties the burst charge and plays a thump.
+
+### 4.3b Bonus actions
+Both are optional: every beat can be passed without them, and neither tells the player anything they have not already heard or felt.
+- **Close call:** leaving a jellyfish's lane in the last 0.7 s, after the vibration has begun. +50, announced once the jellyfish has passed.
+- **Lure Burst:** four pearls charge the lure (a chime says it is ready). Using it removes every jellyfish due in the next 1.7 s, +40 each. Levels 2 and 3, Together and the Endless dive.
 
 ### 4.4 Beats and fairness
 A *beat* is one spawn event. Types: `free` (a pearl only), `gate` (a pearl and a jellyfish in another lane), `wall` (a pearl and jellyfish in both other lanes), `rock1` (a single jellyfish in the player's known lane). The generator tracks where the player could be (`prev`) and only places a pearl in a lane reachable in `STEP` 0.45 s plus 0.30 s per lane crossed. A `validate()` pass re-checks every beat.
@@ -41,6 +46,7 @@ A *beat* is one spawn event. Types: `free` (a pearl only), `gate` (a pearl and a
 - Catch: **100 + 25 × min(streak − 1, 4)**.
 - Hit: **−50** (not below zero), streak reset.
 - Miss (pearl passes): streak reset, soft miss tone.
+- Close call **+50**. Lure Burst **+40** per jellyfish.
 
 ## 5. Modes and content
 
@@ -55,20 +61,22 @@ A *beat* is one spawn event. Types: `free` (a pearl only), `gate` (a pearl and a
 | Practice 4: Together | A short gentle run with both, no score |
 | Extra: Endless dive | No end; speed ramps past 40 km/h; five hits end it; best score saved |
 
-Passing a level unlocks the next (a Settings link, "Unlock all levels", skips this). Each level records a best score and star rating. Each level has a spoken briefing (skippable) with a listening test of the five pan positions.
+Levels are called dives in the game. Passing a level unlocks the next (a Settings link, "Unlock all dives", skips this). Each level records a best score and star rating. Each level has a spoken briefing (skippable) with a listening test of the five pan positions.
 
 ## 6. Controls
 - **Arrows (default):** two large buttons; also keyboard Left/Right or A/D.
-- **Swipe:** flick left or right with a thumb anywhere on the play area; one lane per flick, 26 px threshold. No on-screen elements in this mode.
-- Escape returns to the menu; the game pauses when the tab is hidden.
+- **Swipe:** flick left or right with a thumb anywhere on the play area; one lane per flick, 26 px threshold. The arrows are hidden in this mode.
+- **Lure Burst:** round centre button, swipe up, Space, Up or W.
+- Pause button, Escape or P pauses. The game also pauses when the tab is hidden, and waits for the player.
 
 ## 7. Presentation
-- **World:** dark green trench, textured rock walls, coral borders, sandy seabed, deep-sea light from above, god rays, drifting particles.
-- **Angler:** small, scaled body, animated tail and fins, glowing lure.
-- **Pace feel:** camera FOV and rumble, streak sprites and edge blur rise with speed.
+- **World:** deep green trench with layered rock, boulders, coral, kelp, sponges, vents, a whale skeleton and stone arches; light shafts, shadows and moving light on the sand.
+- **Angler:** sculpted body, long teeth, translucent fins, glowing lure that lights the rock around it.
+- **Impact:** lunge on a catch, camera shake and recoil on a sting, shockwave on a burst. Shake can be softened or turned off.
+- **Pace feel:** camera FOV and rumble, streaks and edge blur rise with speed.
 - **Night mode ("Enter night"):** the world almost dark with the lure as the main light; a blindfold-style challenge for sighted players.
 - **Interface:** phosphor-green terminal style, amber accent, chamfered windows, CRT scanlines, boot-log, count-up scores.
-- **Audio:** pearl song, whoosh, lane notes, edge bump, catch "ting", miss tone, hit thump.
+- **Audio:** pearl song, whoosh, lane notes, edge bump, catch "ting", miss tone, hit thump, charge chime, burst boom.
 
 ## 8. Difficulty design
 Difficulty rises through arrival time, gaps and jellyfish patterns; **visual speed is deliberately decoupled** from difficulty. The Endless dive ramps arrival time from 4.2 s to 2.1 s and the gap from about 2.7 s to 1.2 s over about 120 beats.

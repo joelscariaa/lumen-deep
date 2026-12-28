@@ -1,20 +1,20 @@
 # Technical Architecture
 
 ## Overview
-One file, `index.html` (about 2,000 lines, 549 KB), containing HTML screens, CSS, JavaScript and six base64-embedded JPEG/PNG textures. No framework, no bundler, no network calls except an optional web-font request.
+One file, `index.html` (about 1,700 lines, 386 KB), containing HTML screens, CSS, JavaScript and one packed 3D model. No framework, no bundler, no network calls except an optional web-font request.
 
 ```
 index.html
  ├─ CSS      theme tokens, chamfered frames, CRT overlay, motion classes (several <style> blocks)
- ├─ HTML     screens: #launch, #index, #practice, #play, #result, #explain, settings
+ ├─ HTML     screens: #launch, #index, #practice, #play, #pause, #result, #explain, #settings
  ├─ JS core  settings/persistence, level generator + validator, game loop, scoring
  ├─ JS audio Web Audio graph: pings, whoosh, notes, bump, thump, tings, speech
- ├─ JS world raw WebGL1 renderer (meshes, shaders, composite pass)
- └─ JS UI    screen switching, count-ups, boot log, swipe handling, accessibility labels
+ ├─ JS world raw WebGL2 renderer (generated surfaces, shadows, light, effects)
+ └─ JS UI    screen switching (`show`), the jaw transition (`bite`), pause, swipe handling, accessibility labels
 ```
 
 ## Game state
-`state` is one of `menu`, `briefing`, `playing`, `result`. Persisted in `localStorage`: `ld1-settings`, `ld1-best`, `ld1-prog`, `ld1-dive`. Nothing leaves the device.
+`state` is one of `menu`, `briefing`, `playing`, `paused`, `result`. Each screen maps to a camera shot of the same live scene (`SHOTS`, `W.mode`). Persisted in `localStorage`: `ld1-settings`, `ld1-best`, `ld1-prog`, `ld1-dive`. Nothing leaves the device.
 
 ## Level generation (deterministic)
 `mulberry(seed)` is a small seeded PRNG. `build(spec)` emits events `{t, type, lanes}` and per-beat metadata `{A, gap, glow, hazards, safeSet, from}`, tracking `prev`, the lanes the player could occupy. A pearl is only placed in a lane reachable within `STEP + PER_LANE × lanes`. `validate(level)` re-derives safety from the events alone and returns a list of issues (empty for all shipped levels and the dive).
@@ -33,34 +33,33 @@ The **Endless dive** uses `diveLevel()`, which precomputes 320 beats with a smoo
 - Speech briefings via `speechSynthesis` (rate 1.05) with a skip control; an `aria-live` log mirrors important announcements.
 - On `visibilitychange` the loop stops, vibration is cancelled and the context suspends.
 
-## Rendering (raw WebGL1)
+## Rendering (raw WebGL2)
+Each frame: shadow map, scene in high dynamic range, light shafts (reduced size), bloom, then the final grade.
 
-| Program | Purpose |
+| Program | Draws |
 |---|---|
-| `PM` | Lit meshes; modes 0 plain, 1 skin (fish scales), 2 fin, 3 rock, 4 coral, 5 seabed |
-| `PJ` | Jellyfish bell |
-| `PS` | Point sprites (particles, pearls, speed streaks) |
-| `PB` | Background |
-| `PO` | God rays and hit vignette |
-| `PF` | Final composite: radial edge blur, vignette, green grade, grain |
+| `WALL`, `FLOOR`, `DECO`, `FAN` | Rock walls, seabed, everything placed on them (instanced), sea fans |
+| `FISH`, `FIN` | The anglerfish and its translucent fins |
+| `PEARL`, `LEV`, `jelly` | Pearls, the giant overhead, jellyfish |
+| `par` | Particles: bubbles, sparks, snow, jelly pieces |
+| `sky`, `vol`, `bloom`, `post` | Open water, light shafts, glow, final colour and blur |
 
-- **Textures:** units 0 rock, 1 sand, 2 knobby rock, 3 fish scales; unit 4 is the offscreen colour target. Sampled **triplanar** by `tp(sampler, p, n)`.
-- **Geometry:** procedural helpers `grid`, `sphere`, `tube`, `fan`, `merge`, `upload`, recursive `branch` for coral. Large meshes are chunked to stay within 16-bit indices.
-- **Swim animation:** vertex-shader uniforms `uWv` (wave amount), `uPh` (phase), `uFm` (fin id: 1 pectoral, 2 caudal, 3 dorsal, 4 lure, 5 spines), `uZo`.
-- **Clearance:** `clr(o)` clamps wall offsets (at least 3.7) so scenery never enters the lanes.
-- **Composite pass:** offscreen framebuffer with a DEPTH_STENCIL renderbuffer. If creation fails the game draws directly.
-- **Speed feel:** `spK` (0 to 1) drives FOV, rumble, streak sprites and blur strength.
+- **Surfaces:** seven materials (rock, crust, sand, skin, coral, bone, lace) are generated on the graphics card at start-up as colour and normal texture arrays, and applied from three sides so nothing stretches.
+- **Shapes:** `grid`, `ball` and `tube` build meshes, and their faces must point outwards because hidden faces are skipped. `deco()` places copies; `cull()` drops those out of view and uses lighter models far away. The trench repeats every 128 units.
+- **Placement:** plants are seated on the wall as it is actually drawn. `TB.W.dbg({plants:1})` returns how many have a gap (`bad`, expected 0).
+- **Anglerfish:** sculpted by `tools/build_angler.py` in Blender, embedded by `tools/pack_model.py`.
+- **Quality:** tier 2 (full), 1 (medium), 0 (low). Auto starts high and lowers resolution, then tier, when frames run long.
+- **Fallback:** without WebGL2, or if the graphics context is lost, the game continues with sound, touch and vibration.
 
 ## Controls
-`S.ctrl` is `arrows` or `swipe`. `applyCtrl()` toggles `body.ctrl-swipe`. Swipe uses pointer events on `#play`: 26 px threshold, dominant-x check, one lane per gesture. Arrow buttons stay in the DOM (visually hidden in swipe mode) for assistive technology.
+`S.ctrl` is `arrows` or `swipe`. `applyCtrl()` toggles `body.ctrl-swipe`. Swipe uses pointer events on `#play`: 26 px threshold, dominant-x check, one lane per gesture; an upward swipe is Lure Burst. Arrow buttons stay in the DOM (visually hidden in swipe mode) for assistive technology.
 
 ## Test hooks
-`window.TB` exposes `LEVELS`, `validate`, `PROG`, `BEST`, `DIVE`, `DRILLS`, `startPractice`, `L`, `practice`, `lane`, `state`, `objs`, `setLane`, `begin`, `clock`, `show`, `setNight`, `W`, `diveLevel`, `G`, `VIB_WINDOW`. Query flags: `?fast` (skip briefing), `?ts=N` (time scale).
+`window.TB` exposes `LEVELS`, `validate`, `PROG`, `BEST`, `DIVE`, `DRILLS`, `startPractice`, `L`, `practice`, `lane`, `state`, `objs`, `setLane`, `begin`, `clock`, `show`, `setNight`, `W`, `diveLevel`, `G`, `VIB_WINDOW`, `lureBurst`, `isNear`, `inBurst`. Query flags: `?fast` (skip briefing), `?ts=N` (time scale).
 
 ## Performance notes
-- Single draw-heavy pass plus a composite pass. Not profiled on real phones.
+- Not yet profiled on real phones. `TB.W.stats` shows the current tier, resolution and frame time.
 - Software rendering in CI runs at roughly 3 to 9 frames per second; tests are written around that (see [TESTING.md](TESTING.md)).
-- A "lite graphics" mode is on the [roadmap](ROADMAP.md).
 
 ## Browser support
-Developed and tested in Chrome. Vibration: Android Chrome only. WebGL1 and Web Audio are required.
+Developed and tested in Chrome. Vibration: Android Chrome only. Web Audio is required; WebGL2 is needed for the picture only.

@@ -2,6 +2,35 @@
 
 Format follows [Keep a Changelog](https://keepachangelog.com/).
 
+## 17.0.0 - 2026-12-28
+### Added
+- **In the jaws:** every menu is now a camera shot of the live anglerfish. The open mouth holds the Dive button; a locked dive has a shut mouth; Pause is its eye.
+- **The bite:** each change of screen is a snap of the jaws with a low bone sound and a short vibration. It never happens during live play, so it cannot be mistaken for a jellyfish warning.
+- **Pause** button (also Escape or P) with keep diving, start again, settings and leave the dive. Three ticks sound before a dive goes on.
+- Settings can be opened from Pause.
+### Changed
+- New type (Anton and Atkinson Hyperlegible), larger text and buttons, and page zoom is allowed.
+- Levels are now called dives, on screen and in the voice guide.
+- Leaving the page pauses the dive, and it waits for the player instead of restarting by itself.
+### Removed
+- The terminal look, its boot log and its embedded pictures.
+
+## 16.0.0 - 2026-12-28
+### Added
+- **Lure Burst** (Levels 2 and 3, Together, Endless dive): four pearls charge the lure, then one press bursts every jellyfish about to arrive. Large centre button, swipe up, Space, Up or W.
+- **Close call:** leaving a jellyfish's lane in the last 0.7 s earns 50 points, announced only after it has passed.
+- Lunge and bite on a catch, recoil and drifting jelly pieces on a sting, falling rocks and a giant passing overhead.
+- Settings: **Camera shake** (off, soft, full) and **Graphics** (low, auto, high).
+- On devices without a vibration motor, the danger warning is also a low centred throb.
+- `tools/build_angler.py` and `tools/pack_model.py` build the anglerfish model.
+### Changed
+- New renderer (WebGL2): sculpted anglerfish, layered rock walls, solid boulders, corals, kelp, sponges, vents, a whale skeleton and stone arches, with real shadows, light shafts, moving light patterns on the sand, bloom and film-style colour.
+- Every sound effect is new. The pearl note, its 90/10 ear split and the double ping follow the same rules as before.
+- Auto graphics lowers its resolution, then its detail, to stay near 60 frames per second.
+- Reduced-motion system settings also turn off camera shake, blur and scenery movement.
+### Removed
+- Embedded texture images; surfaces are now generated when the game starts.
+
 ## 15.0.0 - 2026-12-03
 ### Added
 - Endless dive that ramps smoothly from about 9 km/h to about 40 km/h by roughly three minutes, and further after; speed readout, "SPEED UP" flashes at 20/30/40/50, speed-streak sprites, FOV and rumble, stronger edge blur with speed.
