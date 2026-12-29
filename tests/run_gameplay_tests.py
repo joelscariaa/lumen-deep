@@ -20,17 +20,19 @@ BOT="""(i)=>{const L=TB.LEVELS[i];const tick=()=>{if(TB.state==='result')return;
     if(m){const t=m.safeSet.slice().sort((a,b)=>Math.abs(a-TB.lane)-Math.abs(b-TB.lane))[0];
       const need=0.15+0.12*Math.abs(t-TB.lane);if(m.A-n<=Math.max(need,0.55)&&TB.lane!==t)TB.setLane(TB.lane+Math.sign(t-TB.lane));}}
   setTimeout(tick,25);};tick();}"""
-# Software (SwiftShader) rendering is only ~3 fps at phone size, which makes a timing bot miss pearls for reasons unrelated to the game.
+# Software (SwiftShader) rendering is only ~3 fps at phone size, which makes a timing bot miss rewards for reasons unrelated to the game.
 # So the bot tests use a small viewport (more fps) and a slowed game clock (ts<1) so each frame is a small slice of game time.
 VW,VH=int(os.environ.get('VW',200)),int(os.environ.get('VH',400)); TS=os.environ.get('TS','0.6')
+ONLY=os.environ.get('ONLY','0,1,2,3,4,5,drills').split(',')   # e.g. ONLY=3,4 runs two levels; split the list to run parts side by side
+THEME=int(os.environ.get('THEME',0))                              # which world the practice drills run in: 0 the deep, 1 the snow road
 async def newpage(b,url):
     pg=await b.new_page(viewport={'width':VW,'height':VH},has_touch=True)
     errs=[]; pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
-    await pg.add_init_script(STUB); await pg.goto(url); return pg,errs
+    await pg.add_init_script(STUB+f"localStorage.setItem('ld1-settings',JSON.stringify({{speech:true,theme:{THEME}}}));"); await pg.goto(url); return pg,errs
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(executable_path=CHROME,args=['--no-sandbox','--autoplay-policy=no-user-gesture-required','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
-        for i in range(3):
+        for i in [int(x) for x in ONLY if x.isdigit()]:
             pg,errs=await newpage(b,GAME+'?fast&ts='+TS)
             if i==0: print('validate',await pg.evaluate("TB.LEVELS.map(L=>TB.validate(L))"))
             await pg.evaluate(f"TB.begin({i})"); await pg.evaluate(BOT,i)
@@ -39,6 +41,7 @@ async def main():
             pulses=[x for x in v if x['d']<600]; early=[x for x in pulses if x['tl'] is None or x['tl']>1.3]
             print(f'L{i+1}',await pg.evaluate("JSON.stringify(TB.G)"),'pulses',len(pulses),'earlier-than-1.2s or none-in-lane',len(early),'max time-to-impact at first pulse',max([x['tl'] for x in pulses if x['tl']] or [0]).__round__(2),'errors',errs)
             await pg.close()
+        if 'drills' not in ONLY: await b.close(); return
         # practice drills
         pg,errs=await newpage(b,GAME+'?fast&ts='+TS)
         await pg.click('#m-practice'); print('drills',await pg.evaluate("[...document.querySelectorAll('#drills .card')].map(b=>b.getAttribute('aria-label'))"))

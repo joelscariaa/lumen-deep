@@ -3,13 +3,19 @@
 ### ▶ [Play Lumen Deep now](https://joelscariaa.github.io/lumen-deep/)
 
 **An audio-haptic game you can play with your eyes closed.**
-You are an anglerfish in a dark trench. Sing-along pearls are rewards you follow by ear, and silent jellyfish are danger you feel through your phone's vibration. Sight is optional.
+You are an anglerfish in a dark trench. Small fish are food you follow by ear, and silent jellyfish are danger you feel through your phone's vibration. Sight is optional.
+
+There are two worlds. In **the deep** you are the anglerfish. On the **snow road** you drive a supply car up a mountain pass in a storm: lanterns with sleigh bells replace the small fish, and falling trees, snow slides and rolling snowballs replace the jellyfish. The rules, and what you hear and feel, stay the same.
 
 ![Lumen Deep gameplay](docs/img/04-play-arrows.png)
 
 | Launch | Level select | Practice range | Night mode |
 |---|---|---|---|
 | ![launch](docs/img/01-launch.png) | ![index](docs/img/02-index.png) | ![practice](docs/img/03-practice.png) | ![night](docs/img/05-play-night.png) |
+
+| Snow road | Driving | Night drive |
+|---|---|---|
+| ![snow menu](docs/img/06-snow-menu.jpg) | ![snow drive](docs/img/07-snow-drive.jpg) | ![snow night](docs/img/08-snow-night.jpg) |
 
 ---
 
@@ -25,21 +31,21 @@ You are an anglerfish in a dark trench. Sing-along pearls are rewards you follow
 
 | You hear / feel | It means |
 |---|---|
-| A soft sung note, panned left or right (90% in the near ear, 10% in the other) | A **pearl** in that lane. Steer until the note is centred to catch it. A double ping means it is two lanes away. |
+| A quick wet chirp, panned left or right (90% in the near ear, 10% in the other) | A **small fish** in that lane. Swim until the chirp is centred to swallow it. A double chirp means it is two lanes away. |
 | Nothing, then vibration in the last 1.2 s | A **jellyfish** is in *your* lane. Swim to another lane. |
 | Whoosh + lane note | You changed lane. |
 | Soft thump | You bumped the edge of the trench. |
-| Bright "ting" | Pearl caught. |
+| A snap, a gulp and rising bubbles | Fish swallowed. |
 | Rising chime, then a deep boom | Lure charged, then **Lure Burst**: nearby jellyfish are gone. |
 
-Three lanes. Three hearing-rank dives (Basic, Good, Excellent) with a pass requirement each, a **Practice** list with four drills, an **Endless dive** that speeds up past 40 km/h, vibration off/medium/strong, and an **Night dive** blindfold mode (the world goes almost dark and the lure is the main light).
+Three lanes. Three hearing-rank levels in each world (Basic, Good, Excellent, then Steady ears, Storm ears, Whiteout ears) with a pass requirement each, a **Practice** list with four drills, an **Endless dive** that speeds up past 40 km/h, vibration off/medium/strong, and an **Night dive** blindfold mode (the world goes almost dark and the lure is the main light).
 
 Full details: [docs/USER_GUIDE.md](docs/USER_GUIDE.md) and [docs/GAME_DESIGN.md](docs/GAME_DESIGN.md).
 
 ### Controls (choose in Settings)
 - **Arrows** (default): two large buttons, left and right.
 - **Swipe**: flick left or right with a thumb, one lane per flick, like a runner game. Flick up for Lure Burst.
-- **Lure Burst**: catch four pearls to charge it, then press the round centre button (or swipe up, Space, Up, W).
+- **Lure Burst**: catch four small fish to charge it, then press the round centre button (or swipe up, Space, Up, W).
 
 ## What is in this repository
 
@@ -47,7 +53,7 @@ Full details: [docs/USER_GUIDE.md](docs/USER_GUIDE.md) and [docs/GAME_DESIGN.md]
 index.html            The entire game (single file, vanilla HTML/CSS/JS + raw WebGL2)
 docs/                 Player guide, game design, architecture, accessibility, testing
 tests/                Static checks, headless gameplay test, blind-player simulation
-tools/                Anglerfish model builder, earlier texture generators (Python)
+tools/                Anglerfish and car model builders, earlier texture generators (Python)
 assets/textures/      Textures from earlier versions (no longer embedded)
 .github/              CI, GitHub Pages deploy, issue and PR templates
 ```
@@ -67,7 +73,7 @@ assets/textures/      Textures from earlier versions (no longer embedded)
 
 ```bash
 npm test                 # structure + level-fairness checks (no browser needed)
-npm run sim              # 100-run simulated blind-player study
+npm run sim              # 198-run simulated blind-player study
 pip install playwright   # then, with Chrome installed:
 python3 tests/run_gameplay_tests.py   # full headless gameplay regression
 ```

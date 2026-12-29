@@ -16,7 +16,7 @@ Ordered by value, not by effort. Items marked ★ block a public 1.0.
 - Adjustable ear split (for example 70/30 to 100/0) and pan calibration.
 - Spatial audio option (HRTF) for headphones.
 - More levels and a daily seeded challenge.
-- Pearl-pitch rising with streaks.
+- Chirp pitch rising with streaks.
 - Localisation of spoken briefings.
 - Optional local high-score sharing.
 

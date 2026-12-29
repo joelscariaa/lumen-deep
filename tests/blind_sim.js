@@ -102,7 +102,7 @@ function play(L, prof, seed, CURRENT){
 
 function batch(CURRENT){
   const runs = [], names = Object.keys(PROFILES);
-  for (let i=0;i<100;i++){ const li=i%3, pn=names[Math.floor(i/3)%3], L=LEVELS[li]; runs.push({ i, level:li+1, profile:pn, ...play(L, PROFILES[pn], 1000+i, CURRENT), total:L.glowsTotal, req:L.req }); }
+  for (let i=0;i<198;i++){ const li=i%6, pn=names[Math.floor(i/6)%3], L=LEVELS[li]; runs.push({ i, level:li+1, profile:pn, ...play(L, PROFILES[pn], 1000+i, CURRENT), total:L.glowsTotal, req:L.req }); }
   return runs;
 }
 const A = batch(false), B = batch(true);
@@ -117,6 +117,6 @@ Object.keys(sa).sort().forEach(k => { const a=sa[k], b=sb[k]; const f=x=>`${Stri
 const cnt = (runs,key) => { const c={}; runs.forEach(R => R[key].forEach(m => { const k=m.cause; c[k]=(c[k]||0)+1; })); return c; };
 console.log('\nMISSED ORBS  baseline', cnt(A,'missed'), '\n             current', cnt(B,'missed'));
 console.log('HITS         baseline', cnt(A,'hitLog'), '\n             current', cnt(B,'hitLog'));
-console.log('\nPASSED  baseline', A.filter(r=>r.pass).length,'/100   current', B.filter(r=>r.pass).length,'/100');
+console.log('\nPASSED  baseline', A.filter(r=>r.pass).length,`/${A.length}   current`, B.filter(r=>r.pass).length,`/${B.length}`);
 console.log('lane-lost events  baseline', A.reduce((x,r)=>x+r.laneLostEvents,0), ' current', B.reduce((x,r)=>x+r.laneLostEvents,0));
 console.log('missed orbs total baseline', A.reduce((x,r)=>x+r.missed.length,0), ' current', B.reduce((x,r)=>x+r.missed.length,0), ' | hits total baseline', A.reduce((x,r)=>x+r.hits,0), ' current', B.reduce((x,r)=>x+r.hits,0));

@@ -42,13 +42,13 @@ Status: **ready, not yet run.** This protocol exists so the first real playtests
 | 35 to 45 | Questionnaire and open interview; compensation and thanks |
 
 ## 6. What to record
-Per level attempt: pearls caught, hits, number of lane changes into walls, number of times the participant asks "where am I?", time to first successful catch, vibration setting, controls mode, device, headphones, screen reader on or off.
+Per level attempt: small fish or lanterns caught, hits, number of lane changes into walls, number of times the participant asks "where am I?", time to first successful catch, vibration setting, controls mode, device, headphones, screen reader on or off.
 
 Observations: confusion points, moments of delight, physical strain (thumb, hand), any distress.
 
 ## 7. Success criteria (defined before testing)
 - At least **75%** of participants pass Level 1 within three attempts.
-- At least **75%** rate the pearl location as "clear" or "very clear".
+- At least **75%** rate the location of the small fish or lantern as "clear" or "very clear".
 - At least **75%** can feel the vibration warning "most or all of the time".
 - No participant reports pain, distress or disorientation that is not resolved by the settings.
 Missing a criterion is a finding to fix, not a reason to reinterpret the criterion.
@@ -56,7 +56,7 @@ Missing a criterion is a finding to fix, not a reason to reinterpret the criteri
 ## 8. Questionnaire (read aloud or provide in any format)
 Rate 1 (strongly disagree) to 5 (strongly agree):
 1. I understood what to do after the practice range.
-2. I could tell where the pearls were from the sound.
+2. I could tell where the small fish or lanterns were from the sound.
 3. I could tell when I needed to leave my lane.
 4. The vibration was easy to feel.
 5. The game felt fair.

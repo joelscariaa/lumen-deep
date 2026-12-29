@@ -2,6 +2,19 @@
 
 Format follows [Keep a Changelog](https://keepachangelog.com/).
 
+## 18.0.0 - 2026-12-29
+### Added
+- **The snow road:** a second world with three new levels. You drive a supply car up a mountain pass in a storm and pick up the lanterns the wind blew down. **Go to the snow road** on the menu switches worlds, and the game remembers the choice.
+- Dangers for the road: snow slides, rolling snowballs and falling trees. Like the jellyfish they are silent, and felt only in the last 1.2 seconds.
+- Winding road, cliffs, pine forest, mountains, cabins, a timber snow shelter, falling snow, wheel spray, headlights and a speed reading.
+- **Night drive:** everything is dark except the car's own lights.
+- **Small fish instead of pearls** in the deep. They swim up to your lure, and the anglerfish drags them in and swallows them. New chirp, bite and miss sounds go with them.
+- A full sound set for the snow road: sleigh bells on the lanterns, engine start, an engine that climbs through four gears, sliding tyres, snowbank, lantern pick-up, near miss, crash with breaking glass, truck horn, roof lamp switches, car door between screens, indicator clicks and wind.
+- Practice, How to play and the voice guide have their own words in each world. Each world keeps its own unlocked levels and endless best.
+- `tools/build_car.py` builds the car.
+### Changed
+- Settings wording fits both worlds: **Move with**, **Buttons**, **Unlock all levels**.
+
 ## 17.0.0 - 2026-12-28
 ### Added
 - **In the jaws:** every menu is now a camera shot of the live anglerfish. The open mouth holds the Dive button; a locked dive has a shut mouth; Pause is its eye.

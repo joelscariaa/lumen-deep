@@ -1,5 +1,5 @@
-"""Packs the file written by build_angler.py into the text that index.html embeds.
-Run: python tools/pack_model.py angler.bin index.html     (swaps the ANGLER constant in place)
+"""Packs a file written by build_angler.py or build_car.py into the text that index.html embeds.
+Run: python tools/pack_model.py angler.bin index.html [ANGLER|CAR|WHEEL]     (swaps that constant in place)
 Positions and indices are stored as differences between neighbours, then deflated."""
 import base64, re, struct, sys, zlib
 import numpy as np
@@ -19,7 +19,8 @@ out.append(delta(np.frombuffer(b, '<u2', m, o)))     # triangles
 text = base64.b64encode(zlib.compress(b''.join(out), 9)).decode()
 
 page = open(sys.argv[2], encoding='utf8', newline='').read()
-new, hits = re.subn(r"(ANGLER\s*=\s*')[A-Za-z0-9+/=]+(')", lambda k: k[1] + text + k[2], page)
-assert hits == 1, f'expected one ANGLER constant, found {hits}'
+name = sys.argv[3] if len(sys.argv) > 3 else 'ANGLER'
+new, hits = re.subn(r"(\b" + name + r"\s*=\s*')[A-Za-z0-9+/=]+(')", lambda k: k[1] + text + k[2], page)
+assert hits == 1, f'expected one {name} constant, found {hits}'
 open(sys.argv[2], 'w', encoding='utf8', newline='').write(new)
 print(f'{n} points, {m//3} triangles, {len(text)} characters')

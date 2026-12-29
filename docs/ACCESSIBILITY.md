@@ -5,7 +5,7 @@ Lumen Deep is designed for blind and low-vision players first. This page says wh
 ## What is built
 - **Eyes-closed play:** all gameplay information is carried by stereo sound and vibration.
 - **Spoken briefings** with a skip control, including a listening test of the five pan positions.
-- **One sound to follow:** a single identical pearl note, positioned by pan, with a double ping for two lanes away.
+- **One sound to follow:** a single identical cue (a small fish's chirp, or a lantern's sleigh bells), positioned by pan, with a double cue for two lanes away.
 - **Strong left/right separation:** 90% / 10% ear split.
 - **Haptics you control:** off, medium or strong; a Test vibration button; a status line saying whether the browser accepted the request.
 - **No position leak:** no on-screen lane indicator during play.
